@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Video Turbo: verschachtelte Frames</title>
+  <link rel="stylesheet" href="mock.css">
+</head>
+<body>
+  <!-- Like the course pages: the player sits two iframes deep. -->
+  <iframe id="outer" src="frame.html" width="780" height="300"></iframe>
+  <!-- An about:blank frame that the page fills itself (match_about_blank). -->
+  <iframe id="blank" width="320" height="140"></iframe>
+  <script src="frames.js"></script>
+</body>
+</html>

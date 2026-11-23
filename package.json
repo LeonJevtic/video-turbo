@@ -1,0 +1,36 @@
+{
+  "name": "video-turbo",
+  "version": "1.2.1",
+  "private": true,
+  "description": "Firefox extension that plays AWS Academy course videos faster (2x by default) and shows the real remaining time. Unofficial.",
+  "keywords": [
+    "firefox",
+    "webextension",
+    "manifest-v3",
+    "playback-speed",
+    "video",
+    "aws-academy"
+  ],
+  "author": "LeonJevtic",
+  "license": "MIT",
+  "homepage": "https://github.com/LeonJevtic/video-turbo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeonJevtic/video-turbo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LeonJevtic/video-turbo/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/unit.test.js",
+    "test:e2e": "python test/e2e/run_e2e.py",
+    "test:popup": "python test/e2e/popup_check.py",
+    "lint": "npx --yes web-ext@10.8.0 lint",
+    "build": "npx --yes web-ext@10.8.0 build",
+    "check:package": "python test/check_package.py",
+    "start": "npx --yes web-ext@10.8.0 run"
+  }
+}

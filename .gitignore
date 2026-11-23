@@ -1,0 +1,33 @@
+# Build output (npm run build)
+/web-ext-artifacts/
+
+# Test output: test copy of the extension, popup site, screenshots
+/test/e2e/build/
+
+# Python
+__pycache__/
+*.pyc
+
+# Node (the project has no dependencies; just in case)
+node_modules/
+npm-debug.log*
+
+# Local configuration and secrets (e.g. signing credentials for web-ext sign)
+.env
+.env.*
+
+# web-ext sign state (AMO upload UUID, generated add-on ID) and signed packages
+.amo-upload-uuid
+.web-extension-id
+*.xpi
+
+# Python virtual environments and logs (e.g. geckodriver.log)
+.venv/
+venv/
+*.log
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
