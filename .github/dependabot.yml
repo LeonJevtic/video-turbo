@@ -1,0 +1,17 @@
+# Keeps the pinned GitHub Actions and the pinned Selenium of the Firefox tests current.
+# There are no npm dependencies to watch: web-ext runs via npx at the version pinned in
+# package.json, which is bumped by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+  - package-ecosystem: pip
+    directory: /test/e2e
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: test

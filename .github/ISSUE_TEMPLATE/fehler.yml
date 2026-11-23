@@ -1,0 +1,61 @@
+name: Fehler melden
+description: Ein Video wird nicht schneller, die Geschwindigkeit springt zurück, die Restzeit stimmt nicht oder das Popup verhält sich falsch
+title: "Fehler: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke! Bitte **keine persönlichen Daten**: keine vollständigen Adressen von Kursseiten (sie können Sitzungs- oder Anmeldeparameter enthalten), keine Screenshots mit Namen oder Lernständen. Sicherheitsprobleme bitte nicht hier, sondern wie in SECURITY.md beschrieben.
+  - type: dropdown
+    id: art
+    attributes:
+      label: Was stimmt nicht?
+      options:
+        - Video wird nicht schneller
+        - Geschwindigkeit springt zurück
+        - Wahl im Player-Menü wird nicht übernommen
+        - Echte Restzeit fehlt oder ist falsch
+        - Popup oder Abzeichen
+        - Etwas anderes
+    validations:
+      required: true
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: Beschreibung
+      description: Was hast du gemacht, was ist passiert, und was hättest du erwartet?
+    validations:
+      required: true
+  - type: input
+    id: firefox
+    attributes:
+      label: Firefox-Version
+      description: Menü → Hilfe → Über Firefox
+      placeholder: "145.0"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version von Video Turbo
+      description: steht in about:addons
+      placeholder: "1.2.1"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Betriebssystem
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04 …
+  - type: textarea
+    id: konsole
+    attributes:
+      label: Konsole
+      description: Mit F12 die Konsole öffnen und das Video starten. Steht dort „[Video Turbo] 2× aktiv in https://…“ (einmal in jedem Frame, der ein Video enthält)? Bitte nur die Domain angeben, keine vollständige Adresse.
+      render: text
+  - type: textarea
+    id: bilder
+    attributes:
+      label: Screenshot
+      description: Bild hier hineinziehen (ohne Namen oder andere persönliche Daten)

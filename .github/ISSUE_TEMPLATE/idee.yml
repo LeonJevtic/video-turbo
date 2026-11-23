@@ -1,0 +1,36 @@
+name: Idee
+description: Vorschlag für eine neue Funktion oder eine Verbesserung
+title: "Idee: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Worum geht es?
+      description: Was stört dich beim Ansehen der Kursvideos, oder was fehlt?
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Vorschlag
+      description: Wie könnte es aussehen? Skizzen und Screenshots sind willkommen.
+    validations:
+      required: true
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Betrifft
+      multiple: true
+      options:
+        - Geschwindigkeit im Player
+        - Echte Restzeit
+        - Popup
+        - Abzeichen am Symbol
+        - Dokumentation
+  - type: checkboxes
+    id: grundsaetze
+    attributes:
+      label: Grundsätze
+      options:
+        - label: Die Idee kommt ohne neue Berechtigungen, ohne Datensammlung und ohne Netzwerkanfragen aus (oder ich erkläre oben, warum nicht).

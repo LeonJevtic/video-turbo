@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Sicherheitsproblem melden
+    url: https://github.com/LeonJevtic/video-turbo/blob/main/SECURITY.md
+    about: Bitte nicht als öffentliches Issue, sondern vertraulich per E-Mail melden.
+  - name: Datenschutz
+    url: https://github.com/LeonJevtic/video-turbo/blob/main/PRIVACY.md
+    about: Was die Erweiterung speichert (zwei Einstellungen, lokal) und was nicht.

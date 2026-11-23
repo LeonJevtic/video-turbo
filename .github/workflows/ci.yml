@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit tests, lint, package (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Oldest maintained LTS (the minimum in "engines" in package.json) and the current Active LTS.
+        node: ['22', '26']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          # No dependencies, no lockfile: nothing to cache.
+          package-manager-cache: false
+      - name: Unit tests
+        run: npm test
+      - name: Lint (web-ext)
+        run: npm run lint
+      - name: Build the package
+        run: npm run build
+      - name: Package holds only the extension and LICENSE
+        run: python3 test/check_package.py
+
+  firefox:
+    name: Firefox end-to-end
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install Selenium (pinned)
+        run: python -m pip install -r test/e2e/requirements.txt
+      # Firefox and geckodriver come with the runner image; Selenium Manager fetches
+      # geckodriver if it is missing.
+      - name: Browser versions
+        run: |
+          firefox --version
+          geckodriver --version || true
+      - name: End-to-end tests (headless)
+        run: python test/e2e/run_e2e.py
+      - name: Popup check (headless)
+        if: success() || failure()
+        run: python test/e2e/popup_check.py
+      - name: Upload popup screenshots
+        if: success() || failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: popup-screenshots
+          path: test/e2e/build/shots/
+          if-no-files-found: ignore
+          retention-days: 14
