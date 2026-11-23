@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Video Turbo für AWS Academy",
+  "version": "1.2.1",
+  "description": "Spielt Kursvideos in der AWS Academy automatisch schneller ab (Standard 2×) und zeigt die echte Restzeit. Inoffiziell, nicht mit Amazon Web Services verbunden.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": ["storage"],
+  "background": {
+    "scripts": ["common.js", "background.js"]
+  },
+  "action": {
+    "default_title": "Video Turbo",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg",
+    "default_area": "navbar"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://awsacademy.instructure.com/*",
+        "https://*.contentcontroller.com/*"
+      ],
+      "js": ["common.js", "content.js"],
+      "css": ["player.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "video-turbo@jevtic.dev",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

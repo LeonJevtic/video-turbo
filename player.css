@@ -1,0 +1,13 @@
+/* Real remaining time ("noch 2:44") that the extension adds to the Video.js control bar. */
+.video-js .vjs-control-bar .vturbo-remaining {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  padding: 0 1em 0 0.25em;
+  font-size: 1em;
+  line-height: 3em;
+  color: #c6f432;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: default;
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Video Turbo</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon.svg" alt="" width="24" height="24">
+    <h1>Video Turbo <span class="for">für AWS Academy</span></h1>
+    <label class="switch">
+      <input type="checkbox" id="enabled" checked>
+      <span class="track" aria-hidden="true"></span>
+      <span class="sr-only">Automatisch beschleunigen</span>
+    </label>
+  </header>
+
+  <div id="permission" class="permission" hidden>
+    <p>Firefox erlaubt der Erweiterung gerade keinen Zugriff auf AWS Academy, deshalb wirkt sie nicht.</p>
+    <button type="button" id="grant">Zugriff erlauben</button>
+  </div>
+
+  <main>
+    <output id="current" for="rate">2×</output>
+    <p id="status" class="status">Videos starten automatisch mit dieser Geschwindigkeit.</p>
+
+    <div class="presets" role="group" aria-label="Geschwindigkeit wählen">
+      <button type="button" data-rate="1" aria-pressed="false">1×</button>
+      <button type="button" data-rate="1.25" aria-pressed="false">1,25×</button>
+      <button type="button" data-rate="1.5" aria-pressed="false">1,5×</button>
+      <button type="button" data-rate="1.75" aria-pressed="false">1,75×</button>
+      <button type="button" data-rate="2" aria-pressed="true">2×</button>
+      <button type="button" data-rate="2.5" aria-pressed="false">2,5×</button>
+      <button type="button" data-rate="3" aria-pressed="false">3×</button>
+      <button type="button" data-rate="4" aria-pressed="false">4×</button>
+    </div>
+
+    <label class="fine" for="rate">Feineinstellung</label>
+    <input type="range" id="rate" min="0.25" max="4" step="0.05" value="2">
+  </main>
+
+  <footer>
+    <p>Gilt für alle Videos in der AWS Academy und wirkt sofort, auch bei laufenden Videos. Eine Auswahl im Geschwindigkeitsmenü des Players gilt für das jeweilige Video.</p>
+    <p class="disclaimer">Inoffiziell, nicht mit Amazon Web Services verbunden.</p>
+  </footer>
+
+  <script src="../common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
