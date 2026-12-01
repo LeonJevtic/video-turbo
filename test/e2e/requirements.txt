@@ -2,4 +2,4 @@
 #   python -m pip install -r test/e2e/requirements.txt
 # Pinned so that a new Selenium release cannot break CI unnoticed; Dependabot proposes updates.
 # geckodriver 0.36 or newer is needed as well (Selenium Manager fetches it if none is on PATH).
-selenium==4.53.0
+selenium==4.54.0
